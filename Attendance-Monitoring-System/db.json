@@ -1,0 +1,10 @@
+﻿{
+  "students": [
+    { "id": "stu-1", "studentNo": "2026-001", "name": "Alvarez, Maria Clara", "section": "BSIT 3A", "addedAt": "2026-12-26" },
+    { "id": "stu-2", "studentNo": "2026-002", "name": "Blancas, Rodsen", "section": "BSIT 3A", "addedAt": "2026-12-26" },
+    { "id": "stu-3", "studentNo": "2026-003", "name": "Itacases, Sherwin Joy", "section": "BSIT 3A", "addedAt": "2026-12-26" },
+    { "id": "stu-4", "studentNo": "2026-004", "name": "Lacaste, Janry B.", "section": "BSIT 3A", "addedAt": "2026-12-26" },
+    { "id": "stu-5", "studentNo": "2026-005", "name": "Tarucan, Marvin O.", "section": "BSIT 3A", "addedAt": "2026-12-26" }
+  ],
+  "records": []
+}

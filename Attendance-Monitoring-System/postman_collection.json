@@ -1,0 +1,92 @@
+﻿{
+  "info": {
+    "name": "Attendance Monitoring System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for the Attendance Monitoring System (JSON Server backend). Start the API with `npm run start:api` (default http://localhost:3000)."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+        },
+        {
+          "name": "Get student by id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students/stu-1" }
+        },
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"stu-6\",\n  \"studentNo\": \"2026-006\",\n  \"name\": \"Dela Cruz, Juan A.\",\n  \"section\": \"BSIT 3A\",\n  \"addedAt\": \"2026-12-26\"\n}"
+            },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Update student (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"section\": \"BSIT 3B\"\n}" },
+            "url": "{{baseUrl}}/students/stu-1"
+          }
+        },
+        {
+          "name": "Delete student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/students/stu-6" }
+        }
+      ]
+    },
+    {
+      "name": "Attendance Records",
+      "item": [
+        {
+          "name": "List records",
+          "request": { "method": "GET", "url": "{{baseUrl}}/records" }
+        },
+        {
+          "name": "List records by date",
+          "request": { "method": "GET", "url": "{{baseUrl}}/records?date=2026-12-26" }
+        },
+        {
+          "name": "List records by student",
+          "request": { "method": "GET", "url": "{{baseUrl}}/records?studentId=stu-1" }
+        },
+        {
+          "name": "Mark attendance (create record)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"2026-12-26_stu-1\",\n  \"date\": \"2026-12-26\",\n  \"studentId\": \"stu-1\",\n  \"status\": \"present\"\n}"
+            },
+            "url": "{{baseUrl}}/records"
+          }
+        },
+        {
+          "name": "Update attendance status (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"late\"\n}" },
+            "url": "{{baseUrl}}/records/2026-12-26_stu-1"
+          }
+        },
+        {
+          "name": "Delete attendance record (unmark)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/records/2026-12-26_stu-1" }
+        }
+      ]
+    }
+  ]
+}

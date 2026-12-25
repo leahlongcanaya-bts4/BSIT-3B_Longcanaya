@@ -1,0 +1,124 @@
+<section class="page">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Daily Log</p>
+      <h1>Mark Attendance</h1>
+      <p class="subtitle">Changes appear instantly and are saved automatically in this browser.</p>
+    </div>
+    <div class="date-control">
+      <label for="attendance-date">Attendance Date</label>
+      <div class="date-row">
+        <input
+          id="attendance-date"
+          type="date"
+          [value]="store.selectedDate()"
+          (change)="onDateChange($event)"
+        />
+        <button type="button" class="btn btn-ghost" (click)="goToToday()">Today</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="Attendance summary">
+    <div class="stat-card">
+      <span class="stat-label">Total Students</span>
+      <strong class="stat-value">{{ store.todayCounts().total }}</strong>
+    </div>
+    <div class="stat-card stat-present">
+      <span class="stat-label">Present</span>
+      <strong class="stat-value">{{ store.todayCounts().present }}</strong>
+    </div>
+    <div class="stat-card stat-late">
+      <span class="stat-label">Late</span>
+      <strong class="stat-value">{{ store.todayCounts().late }}</strong>
+    </div>
+    <div class="stat-card stat-absent">
+      <span class="stat-label">Absent</span>
+      <strong class="stat-value">{{ store.todayCounts().absent }}</strong>
+    </div>
+    <div class="stat-card stat-excused">
+      <span class="stat-label">Excused</span>
+      <strong class="stat-value">{{ store.todayCounts().excused }}</strong>
+    </div>
+    <div class="stat-card stat-rate">
+      <span class="stat-label">Attendance Rate</span>
+      <strong class="stat-value">{{ store.todayCounts().rate }}%</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div>
+        <h2>{{ formatDate(store.selectedDate()) }}</h2>
+        <p class="muted">
+          {{ store.todayCounts().marked }} of {{ store.todayCounts().total }} marked
+          @if (store.todayCounts().unmarked > 0) {
+            · {{ store.todayCounts().unmarked }} unmarked
+          }
+        </p>
+      </div>
+      <div class="toolbar-actions">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search name, ID, section..."
+          [value]="search()"
+          (input)="onSearch($event)"
+          aria-label="Search students"
+        />
+        <select
+          class="filter-select"
+          [value]="statusFilter()"
+          (change)="onFilterChange($event)"
+          aria-label="Filter by status"
+        >
+          <option value="all">All statuses</option>
+          <option value="present">Present</option>
+          <option value="late">Late</option>
+          <option value="absent">Absent</option>
+          <option value="excused">Excused</option>
+          <option value="unmarked">Unmarked</option>
+        </select>
+        <button type="button" class="btn btn-primary" (click)="markAllPresent()">
+          Mark All Present
+        </button>
+        <button type="button" class="btn btn-ghost" (click)="clearDate()">Clear Date</button>
+      </div>
+    </div>
+
+    @if (visibleStudents().length > 0) {
+      <div class="student-list">
+        @for (student of visibleStudents(); track student.id) {
+          <div class="student-row">
+            <div class="student-identity">
+              <span class="avatar">{{ student.name.charAt(0) }}</span>
+              <div>
+                <strong>{{ student.name }}</strong>
+                <span class="meta">{{ student.studentNo }} · {{ student.section }}</span>
+              </div>
+            </div>
+            <div class="status-group" role="group" [attr.aria-label]="'Status for ' + student.name">
+              @for (status of statuses; track status) {
+                <button
+                  type="button"
+                  class="status-btn"
+                  [class]="'status-btn status-' + status"
+                  [class.active]="store.statusFor(student.id) === status"
+                  [attr.aria-pressed]="store.statusFor(student.id) === status"
+                  (click)="toggle(student.id, status)"
+                >
+                  {{ status | titlecase }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p>No students match this view.</p>
+        <p class="muted">Add students on the Students page or adjust your search and filter.</p>
+      </div>
+    }
+  </div>
+</section>

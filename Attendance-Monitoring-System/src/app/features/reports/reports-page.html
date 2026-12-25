@@ -1,0 +1,178 @@
+<section class="page">
+  <div class="page-head no-print">
+    <div>
+      <p class="eyebrow">Summary</p>
+      <h1>Reports</h1>
+      <p class="subtitle">Review attendance by date range and print a summary report.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn btn-ghost" (click)="resetRange()">Reset</button>
+      <button type="button" class="btn btn-primary" (click)="printReport()">
+        Print Report
+      </button>
+    </div>
+  </div>
+
+  <div class="panel filters no-print">
+    <label class="field">
+      <span>From</span>
+      <input type="date" [value]="from()" (change)="onFrom($event)" />
+    </label>
+    <label class="field">
+      <span>To</span>
+      <input type="date" [value]="to()" (change)="onTo($event)" />
+    </label>
+    <label class="field">
+      <span>Section</span>
+      <select [value]="sectionFilter()" (change)="onSection($event)">
+        <option value="all">All sections</option>
+        @for (section of sections(); track section) {
+          <option [value]="section">{{ section }}</option>
+        }
+      </select>
+    </label>
+    <div class="filter-note">
+      <span class="filter-note-label">Showing</span>
+      <strong>{{ periodLabel() }}</strong>
+    </div>
+  </div>
+
+  <!-- Print-only header -->
+  <div class="print-header print-only">
+    <h1>Attendance Monitoring System — Summary Report</h1>
+    <p>{{ periodLabel() }}</p>
+    <p class="print-meta">
+      Section: {{ sectionFilter() === 'all' ? 'All sections' : sectionFilter() }}
+      · Generated: {{ formatDate(store.selectedDate()) }}
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-label">Students</span>
+      <strong class="stat-value">{{ overall().students }}</strong>
+    </div>
+    <div class="stat-card stat-present">
+      <span class="stat-label">Present</span>
+      <strong class="stat-value">{{ overall().present }}</strong>
+    </div>
+    <div class="stat-card stat-late">
+      <span class="stat-label">Late</span>
+      <strong class="stat-value">{{ overall().late }}</strong>
+    </div>
+    <div class="stat-card stat-absent">
+      <span class="stat-label">Absent</span>
+      <strong class="stat-value">{{ overall().absent }}</strong>
+    </div>
+    <div class="stat-card stat-excused">
+      <span class="stat-label">Excused</span>
+      <strong class="stat-value">{{ overall().excused }}</strong>
+    </div>
+    <div class="stat-card stat-rate">
+      <span class="stat-label">Overall Rate</span>
+      <strong class="stat-value">{{ overall().rate }}%</strong>
+    </div>
+  </div>
+
+  <div class="report-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Per-Student Summary</h2>
+        <p class="muted">Attendance rate is based on marked days (present + late ÷ marked).</p>
+      </div>
+      @if (studentSummaries().length > 0) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Section</th>
+                <th class="num">Present</th>
+                <th class="num">Late</th>
+                <th class="num">Absent</th>
+                <th class="num">Excused</th>
+                <th class="num">Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of studentSummaries(); track row.student.id) {
+                <tr>
+                  <td>
+                    <span class="student-name">{{ row.student.name }}</span>
+                    <span class="student-id">{{ row.student.studentNo }}</span>
+                  </td>
+                  <td class="muted-cell">{{ row.student.section }}</td>
+                  <td class="num">{{ row.present }}</td>
+                  <td class="num">{{ row.late }}</td>
+                  <td class="num">{{ row.absent }}</td>
+                  <td class="num">{{ row.excused }}</td>
+                  <td class="num">
+                    @if (row.marked > 0) {
+                      <span class="rate" [class.rate-good]="row.rate >= 80" [class.rate-warn]="row.rate >= 60 && row.rate < 80" [class.rate-bad]="row.rate < 60">
+                        {{ row.rate }}%
+                      </span>
+                    } @else {
+                      <span class="muted-inline">—</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>No student data for the selected range.</p>
+        </div>
+      }
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Daily Breakdown</h2>
+        <p class="muted">Each day with at least one attendance record in the range.</p>
+      </div>
+      @if (dailySummaries().length > 0) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="num">Present</th>
+                <th class="num">Late</th>
+                <th class="num">Absent</th>
+                <th class="num">Excused</th>
+                <th class="num">Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (day of dailySummaries(); track day.date) {
+                <tr>
+                  <td class="date-cell">{{ formatDate(day.date) }}</td>
+                  <td class="num">{{ day.present }}</td>
+                  <td class="num">{{ day.late }}</td>
+                  <td class="num">{{ day.absent }}</td>
+                  <td class="num">{{ day.excused }}</td>
+                  <td class="num">
+                    <span class="rate" [class.rate-good]="day.rate >= 80" [class.rate-warn]="day.rate >= 60 && day.rate < 80" [class.rate-bad]="day.rate < 60">
+                      {{ day.rate }}%
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>No attendance records in this range yet.</p>
+          <p class="muted">Mark attendance on the Attendance page to see reports here.</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <p class="report-footnote print-only">
+    Attendance rate = (Present + Late) ÷ Marked records × 100. Unmarked students are excluded from the rate.
+  </p>
+</section>

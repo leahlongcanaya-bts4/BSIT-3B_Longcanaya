@@ -1,0 +1,139 @@
+<section class="page">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Roster</p>
+      <h1>Students</h1>
+      <p class="subtitle">Add or remove students. The roster is saved locally in your browser.</p>
+    </div>
+    <div class="head-stat">
+      <span class="head-stat-value">{{ store.students().length }}</span>
+      <span class="head-stat-label">Registered students</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="panel form-panel">
+      <div class="panel-head">
+        <h2>Add Student</h2>
+        <p class="muted">All fields except section are required.</p>
+      </div>
+      <form class="student-form" (submit)="addStudent($event)" novalidate>
+        <label class="field">
+          <span>Student ID No.</span>
+          <input
+            type="text"
+            placeholder="e.g. 2026-006"
+            [value]="studentNo()"
+            (input)="onStudentNo($event)"
+            autocomplete="off"
+          />
+        </label>
+        <label class="field">
+          <span>Full Name</span>
+          <input
+            type="text"
+            placeholder="e.g. Dela Cruz, Juan A."
+            [value]="name()"
+            (input)="onName($event)"
+            autocomplete="off"
+          />
+        </label>
+        <label class="field">
+          <span>Section / Group</span>
+          <input
+            type="text"
+            placeholder="e.g. BSIT 3A"
+            [value]="section()"
+            (input)="onSection($event)"
+            autocomplete="off"
+          />
+        </label>
+
+        @if (formError()) {
+          <p class="form-message error" role="alert">{{ formError() }}</p>
+        }
+        @if (formSuccess()) {
+          <p class="form-message success" role="status">{{ formSuccess() }}</p>
+        }
+
+        <button type="submit" class="btn btn-primary btn-full">Add Student</button>
+      </form>
+    </div>
+
+    <div class="panel list-panel">
+      <div class="panel-head list-head">
+        <div>
+          <h2>Student List</h2>
+          <p class="muted">{{ filtered().length }} shown</p>
+        </div>
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search students..."
+          [value]="search()"
+          (input)="onSearch($event)"
+          aria-label="Search students"
+        />
+      </div>
+
+      @if (filtered().length > 0) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID No.</th>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Attendance Rate</th>
+                <th>Added</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of filtered(); track student.id) {
+                <tr>
+                  <td class="mono">{{ student.studentNo }}</td>
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar">{{ student.name.charAt(0) }}</span>
+                      <span class="student-name">{{ student.name }}</span>
+                    </div>
+                  </td>
+                  <td>{{ student.section }}</td>
+                  <td>
+                    @let s = summaryFor(student.id);
+                    @if (s && s.marked > 0) {
+                      <span class="rate" [class.rate-good]="s.rate >= 80" [class.rate-warn]="s.rate >= 60 && s.rate < 80" [class.rate-bad]="s.rate < 60">
+                        {{ s.rate }}%
+                      </span>
+                      <span class="rate-detail">{{ s.present + s.late }}/{{ s.marked }}</span>
+                    } @else {
+                      <span class="muted-inline">No records</span>
+                    }
+                  </td>
+                  <td class="muted-cell">{{ formatDate(student.addedAt) }}</td>
+                  <td class="actions-cell">
+                    <button
+                      type="button"
+                      class="btn-icon-danger"
+                      (click)="removeStudent(student.id, student.name)"
+                      [attr.aria-label]="'Remove ' + student.name"
+                      title="Remove student"
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>No students found.</p>
+          <p class="muted">Add a student using the form, or clear your search.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
