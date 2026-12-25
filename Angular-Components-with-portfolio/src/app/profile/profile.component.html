@@ -1,0 +1,39 @@
+<div class="profile-wrapper">
+  <!-- Header with Photo & Contact -->
+  <header class="profile-header">
+    <div class="header-info">
+      <h1>{{ name }}</h1>
+      <p class="tagline">{{ tagline }}</p>
+      <div class="contact-details">
+        <p *ngFor="let contact of contacts">
+          <span>{{ contact.icon }}</span>
+          <a *ngIf="contact.href; else plainText" [href]="contact.href">{{ contact.text }}</a>
+          <ng-template #plainText>{{ contact.text }}</ng-template>
+        </p>
+      </div>
+    </div>
+    <div class="profile-picture-container">
+      <img [src]="photo" [alt]="name" class="profile-photo" />
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="profile-body">
+    <section class="section">
+      <h2 class="section-title">Personal Information</h2>
+      <div class="info-grid">
+        <div class="info-item" *ngFor="let item of personalInfo">
+          <span class="info-label">{{ item.label }}</span>
+          <span class="info-value">{{ item.value }}</span>
+        </div>
+
+        <div class="divider-row"></div>
+
+        <div class="info-item" *ngFor="let item of familyInfo">
+          <span class="info-label">{{ item.label }}</span>
+          <span class="info-value">{{ item.value }}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

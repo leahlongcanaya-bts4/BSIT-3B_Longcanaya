@@ -1,0 +1,23 @@
+<div class="container">
+  <!-- Header Section -->
+  <div class="header-bar">
+    <h1>Educational Background</h1>
+    <p>{{ subtitle }}</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <table>
+      <tr *ngFor="let entry of education">
+        <td class="level">{{ entry.level }}</td>
+        <td class="details">
+          <div class="school-name">{{ entry.schoolName }}</div>
+          <div class="program" *ngIf="entry.program">{{ entry.program }}</div>
+          <div class="address">{{ entry.address }}</div>
+          <span class="tertiary-badge" *ngIf="entry.badge">{{ entry.badge }}</span>
+        </td>
+        <td class="year">{{ entry.year }}</td>
+      </tr>
+    </table>
+  </div>
+</div>

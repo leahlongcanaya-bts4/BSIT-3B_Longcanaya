@@ -1,0 +1,31 @@
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+nav a {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background: #f3e6ef;
+}
+
+section {
+  margin-bottom: 40px;
+  scroll-margin-top: 20px;
+}
+
+.section-heading {
+  max-width: 850px;
+  margin: 0 auto 16px;
+  font-size: 24px;
+  color: var(--dark);
+}

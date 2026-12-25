@@ -1,0 +1,143 @@
+.profile-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(13, 71, 161, 0.12);
+  overflow: hidden;
+}
+
+/* Header Section */
+.profile-header {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 40px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.header-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.header-info h1 {
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-size: 17px;
+  opacity: 0.9;
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+.contact-details p {
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-details a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.contact-details a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.profile-picture-container {
+  flex-shrink: 0;
+}
+
+.profile-photo {
+  width: 160px;
+  height: 200px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content */
+.profile-body {
+  padding: 35px;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 25px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.info-label {
+  font-weight: 600;
+  color: var(--dark);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.info-value {
+  font-size: 15px;
+  color: #37474f;
+  padding-top: 2px;
+}
+
+.divider-row {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 8px 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-header {
+    justify-content: center;
+    text-align: center;
+  }
+  .contact-details p {
+    justify-content: center;
+  }
+}

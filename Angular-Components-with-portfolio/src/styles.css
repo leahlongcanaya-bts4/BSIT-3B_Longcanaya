@@ -1,0 +1,29 @@
+:root {
+  --primary: #bb147b;
+  --secondary: #fffc5c;
+  --accent: #e3f2fd;
+  --dark: #263238;
+  --light: #f5f7fa;
+  --muted: #607d8b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 12px;
+  }
+}
