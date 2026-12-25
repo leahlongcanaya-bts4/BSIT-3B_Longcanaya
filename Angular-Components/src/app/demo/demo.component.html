@@ -1,0 +1,49 @@
+<section class="demo-card">
+  <p class="eyebrow">Standalone Angular Component</p>
+  <h1>{{ title() }}</h1>
+  <p class="intro">
+    Hello, <strong>{{ studentName() || 'Guest' }}</strong>! This component demonstrates core
+    Angular framework features.
+  </p>
+
+  <div class="panel">
+    <label class="label" for="nameInput">Data binding (signal + input event)</label>
+    <input
+      id="nameInput"
+      class="input"
+      type="text"
+      [value]="studentName()"
+      (input)="onNameInput($event)"
+      placeholder="Type your name"
+    />
+  </div>
+
+  <div class="panel">
+    <label class="label" for="skillInput">Add a skill</label>
+    <div class="row">
+      <input
+        id="skillInput"
+        class="input"
+        type="text"
+        [value]="newSkill()"
+        (input)="onSkillInput($event)"
+        (keyup.enter)="addSkill()"
+        placeholder="e.g. Angular"
+      />
+      <button class="btn" type="button" (click)="addSkill()">Add skill</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Skills (rendered with *ngFor)</h2>
+    <p class="empty" *ngIf="skills().length === 0">No skills yet. Add one above.</p>
+    <ul class="skills">
+      <li class="skill" *ngFor="let skill of skills(); let i = index">
+        <span class="skill-name">{{ i + 1 }}. {{ skill }}</span>
+        <button class="remove" type="button" (click)="removeSkill(i)">Remove</button>
+      </li>
+    </ul>
+  </div>
+
+  <p class="count">Total skills: <strong>{{ skills().length }}</strong></p>
+</section>

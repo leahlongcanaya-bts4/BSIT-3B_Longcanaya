@@ -1,0 +1,158 @@
+:host {
+  display: block;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2937;
+}
+
+.demo-card {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b4236c;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.intro {
+  margin: 0 0 20px;
+  color: #4b5563;
+}
+
+.panel {
+  margin-bottom: 18px;
+  padding: 16px;
+  background: #faf7fb;
+  border: 1px solid #f0e6ee;
+  border-radius: 10px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #bb147b;
+  box-shadow: 0 0 0 3px rgba(187, 20, 123, 0.12);
+}
+
+.btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #bb147b;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: #9e1068;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eadceb;
+}
+
+.skill:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-name {
+  font-size: 15px;
+}
+
+.remove {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #991b1b;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: #ffe4e6;
+}
+
+.empty {
+  margin: 0;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.count {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+@media (max-width: 640px) {
+  .demo-card {
+    padding: 20px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
